@@ -11,6 +11,7 @@ import streamlit as st
 from dotenv import load_dotenv
 
 load_dotenv()
+print(os.getenv("SERPAPI_API_KEY"))
 
 # ==================================================
 # Imports
@@ -190,12 +191,20 @@ def valid_answer(ans):
 # ==================================================
 # Web Search
 # ==================================================
+import os
+
 def web_search(question):
     try:
-        search = SerpAPIWrapper()
-        return search.run(question)
-    except:
-        return None
+        key = os.getenv("SERPAPI_API_KEY")
+        if not key:
+            return "SERPAPI_API_KEY missing"
+
+        search = SerpAPIWrapper(serpapi_api_key=key)
+        result = search.run(question)
+        return result
+
+    except Exception as e:
+        return f"Web search error: {str(e)}"
 
 
 # ==================================================
